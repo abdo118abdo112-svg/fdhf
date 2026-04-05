@@ -1,0 +1,4 @@
+SECRET=changeme
+ADMIN_USER=admin
+ADMIN_PASS=1234
+MONGO_URI=mongodb://127.0.0.1:27017/blackmarket

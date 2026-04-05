@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin</title>
+<style>
+body{background:#000;color:#fff;font-family:sans-serif;padding:20px;}
+input{display:block;width:100%;margin:10px 0;padding:10px;background:#111;border:1px solid red;color:white;}
+button{background:red;color:white;padding:10px;border:none;width:100%;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<h2>Admin Panel</h2>
+<input id="user" placeholder="username">
+<input id="pass" type="password" placeholder="password">
+<button onclick="login()">Login</button>
+
+<div id="panel" style="display:none">
+<h3>Add Product</h3>
+<input id="name" placeholder="name">
+<input id="usd" placeholder="usd">
+<input id="btc" placeholder="btc">
+<input type="file" id="image">
+<button onclick="add()">Add Product</button>
+</div>
+
+<script>
+let token="";
+
+function login(){
+ fetch("http://localhost:3000/login",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({username:user.value,password:pass.value})
+ })
+ .then(r=>r.json())
+ .then(d=>{
+  token=d.token;
+  panel.style.display="block";
+ });
+}
+
+function add(){
+ let form=new FormData();
+ form.append("name",name.value);
+ form.append("usd",usd.value);
+ form.append("btc",btc.value);
+ form.append("image",image.files[0]);
+
+ fetch("http://localhost:3000/products",{
+  method:"POST",
+  headers:{authorization:token},
+  body:form
+ });
+}
+</script>
+
+</body>
+</html>
